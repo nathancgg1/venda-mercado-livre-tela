@@ -6,18 +6,12 @@ exports.handler = async (event) => {
 
     const store = getStore("teste-armazenamento");
 
-    await store.setJSON("registro-teste", {
-      testMode: true,
-      message: "Armazenamento funcionando"
-    });
-
     const data = await store.get("registro-teste", {
-      type: "json",
-      consistency: "strong"
+      type: "json"
     });
 
     return {
-      statusCode: 200,
+      statusCode: data ? 200 : 404,
       headers: {
         "Content-Type": "application/json"
       },
@@ -29,7 +23,7 @@ exports.handler = async (event) => {
 
     return {
       statusCode: 500,
-      body: "Falha no armazenamento"
+      body: "Falha na leitura"
     };
   }
 };
