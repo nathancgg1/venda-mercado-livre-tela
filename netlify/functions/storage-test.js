@@ -10,24 +10,24 @@ exports.handler = async () => {
     });
 
     const data = await store.get("registro-teste", {
-      type: "json"
+      type: "json",
+      consistency: "strong"
     });
 
     return {
       statusCode: 200,
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify(data)
     };
+
   } catch (error) {
+    console.error("Erro Blobs:", error.name, error.message);
+
     return {
       statusCode: 500,
       body: "Falha no armazenamento"
     };
   }
 };
-} catch (error) {
-  console.error("Erro Blobs:", error.name, error.message);
-  return {
-    statusCode: 500,
-    body: "Falha no armazenamento"
-  };
-}
