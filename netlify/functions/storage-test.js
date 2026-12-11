@@ -1,7 +1,9 @@
-const { getStore } = require("@netlify/blobs");
+const { getStore, connectLambda } = require("@netlify/blobs");
 
-exports.handler = async () => {
+exports.handler = async (event) => {
   try {
+    connectLambda(event);
+
     const store = getStore("teste-armazenamento");
 
     await store.setJSON("registro-teste", {
