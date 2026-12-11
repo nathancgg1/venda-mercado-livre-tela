@@ -24,3 +24,10 @@ exports.handler = async () => {
     };
   }
 };
+} catch (error) {
+  console.error("Erro Blobs:", error.name, error.message);
+  return {
+    statusCode: 500,
+    body: "Falha no armazenamento"
+  };
+}
